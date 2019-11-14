@@ -2069,6 +2069,8 @@ typedef struct AVFormatContext {
      * - decoding: Set by user
      */
     int seek_flags;
+
+    char *latin1_override;
 } AVFormatContext;
 
 /**
