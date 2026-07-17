@@ -242,6 +242,14 @@ static int webp_anim_read_packet(AVFormatContext *s, AVPacket *pkt)
     int loglevel = explode ? AV_LOG_ERROR : AV_LOG_WARNING;
     while (1) {
         int64_t offset = avio_tell(pb);
+
+        if (offset < ctx->first_anmf_offset) {
+            ret = avio_seek(pb, ctx->first_anmf_offset, SEEK_SET);
+            if (ret < 0)
+                return ret;
+            offset = ctx->first_anmf_offset;
+        }
+
         uint32_t fourcc = avio_rl32(pb);
         uint32_t size = avio_rl32(pb);
 
